@@ -67,7 +67,7 @@ It models distinct resources under versioned URIs (`/api/v1/doctors`, `/api/v1/a
 | Build Mode | Main JS Bundle (`index-*.js`) | Lazy Chunk (`DoctorPanel-*.js`) |
 |---|---|---|
 | Before Lazy Loading | `174.85 kB` (gzip: `56.55 kB`) | None (bundled into main) |
-| After Lazy Loading | `175.57 kB` (gzip: `56.99 kB`) | `0.46 kB` (gzip: `0.33 kB`) |
+| After Lazy Loading | `175.58 kB` (gzip: `56.99 kB`) | `3.10 kB` (gzip: `1.33 kB`) |
 
 ---
 

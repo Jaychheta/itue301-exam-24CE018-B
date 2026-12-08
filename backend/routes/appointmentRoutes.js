@@ -86,6 +86,23 @@ router.post(
   }
 );
 
+// GET /api/v1/appointments (Doctor - list all appointments for status management)
+router.get('/', authGuard, authorize('doctor'), async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .sort({ date: -1 })
+      .populate('patientId', 'name email phone')
+      .populate('doctorId', 'name specialization');
+
+    return res.status(200).json({
+      success: true,
+      data: appointments,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // GET /api/v1/appointments/my (Patient)
 router.get('/my', authGuard, authorize('patient'), async (req, res, next) => {
   try {
